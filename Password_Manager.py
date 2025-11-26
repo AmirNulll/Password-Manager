@@ -1,16 +1,30 @@
-# This is a sample Python script.
-
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+
+while True:
+    print('\n1.Add new password')
+    print('2.Show all passwords')
+    print('3.Search')
+    print('4.Edit')
+    print('5.Delete')
+    print('6.Generate strong password')
+    print('0.Exit')
+
+    choice = input('Enter your choice: ')
+    if choice == '1':
+        ''
+    elif choice == '2':
+        ''
+    elif choice == '3':
+        ''
+    elif choice == '4':
+        ''
+    elif choice == '5':
+        ''
+    elif choice == '6':
+        ''
+    elif choice == '0':
+        break
