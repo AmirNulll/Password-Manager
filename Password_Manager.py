@@ -1,3 +1,38 @@
+import json
+from datetime import datetime
+
+def loadData():
+
+    try:
+        with open('data.json', 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+def saveData(data):
+
+    with open('data.json', 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=4)
+
+def addData(websiteEntry,UsernameEntry,PasswordEntry):
+    data = loadData()
+    entry = {
+        'Website': websiteEntry,
+        'Username': UsernameEntry,
+        'Password': PasswordEntry,
+        'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+    }
+    data.append(entry)
+    saveData(data)
+    print("✅ Data added successfully!")
+
+def showPasswords():
+    data = loadData()
+    if not data:
+        print('i dont have data yet')
+        return
+    for i, entry in enumerate(data, 1):
+        print(f"{i}. {entry['Website']} ({entry['Username']}) - {entry['Password']} - {entry['timestamp']}")
 
 
 
@@ -15,9 +50,14 @@ while True:
 
     choice = input('Enter your choice: ')
     if choice == '1':
-        ''
+        websiteEntry= input('Enter your Website: ')
+        usernameEntry=input('Enter your Username: ')
+        PasswordEntry=input('Enter your Password: ')
+
+        addData(websiteEntry,usernameEntry,PasswordEntry)
+
     elif choice == '2':
-        ''
+        showPasswords()
     elif choice == '3':
         ''
     elif choice == '4':
