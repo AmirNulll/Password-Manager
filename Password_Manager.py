@@ -41,8 +41,9 @@ def searchUsername(username):
     for i, entry in enumerate(data, 1):
         if entry['Username'] == username:
             resultByUser.append(entry)
+    for i, entry in enumerate(resultByUser, 1):
+        print(f"{i}. {entry['Website']} ({entry['Username']}) \n {entry['Password']}\n {entry['timestamp']}")
 
-    print(resultByUser)
 
 
 def searchWebsite(website):
@@ -51,7 +52,8 @@ def searchWebsite(website):
     for i, entry in enumerate(data, 1):
         if entry["Website"] == website:
             resultByWebsite.append(entry)
-    print(resultByWebsite)
+    for i, entry in enumerate(resultByWebsite, 1):
+        print(f"{i}. {entry['Website']} ({entry['Username']}) \n {entry['Password']}\n {entry['timestamp']}")
 
 def search(feild,text):
     # data = loadData()
@@ -60,9 +62,43 @@ def search(feild,text):
     elif feild == 'username'or feild == '2':
         searchUsername(text)
 
+def edit():
+    data = loadData()
+    if not data:
+        print('i dont have data yet')
+        return
+    showPasswords()
+    try:
+        choice = int(input("Enter your selection: "))
+        if 1 <= choice <= len(data):
+            changed = data[choice - 1]
 
+            print('\n1.Cahnge the Website')
+            print('2.Change the Username')
+            print('3.Change the Password')
+            selectSection = input('What would you like to do?')
 
-
+            if selectSection == '1':
+                EditText = input("Enter the new Website: ")
+                old = changed['Website']
+                changed['Website'] = EditText
+                saveData(data)
+                print(f"Task updated: '{old}' → '{EditText}'")
+            elif selectSection == '2':
+                EditUsername = (input("Enter the new Username: "))
+                old = changed['Username']
+                changed['Username'] = EditUsername
+                saveData(data)
+                print(f'Username updated: {old} → {EditUsername}')
+            elif selectSection == '3':
+                # categoryData=categoryDataLoad()
+                EditPassword = input("Enter the new Password: ")
+                old = changed['Password']
+                changed['Password'] = EditPassword
+                saveData(data)
+                print(f'Password updated: {old} in {EditPassword}')
+    except ValueError:
+        print('Invalid input')
 
 
 while True:
@@ -95,7 +131,7 @@ while True:
 
 
     elif choice == '4':
-        ''
+        edit()
     elif choice == '5':
         ''
     elif choice == '6':
