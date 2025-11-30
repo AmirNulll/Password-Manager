@@ -100,6 +100,22 @@ def edit():
     except ValueError:
         print('Invalid input')
 
+def Delete():
+    data = loadData()
+    if not data:
+        print('i dont have data yet')
+        return
+    showPasswords()
+    try:
+        choice = int(input("Enter your selection: "))
+        if 1 <= choice <= len(data):
+             DeleteEntry=data.pop(choice - 1)
+             saveData(data)
+             print(f"Task deleted: {DeleteEntry['Website']}-{DeleteEntry['Username']}")
+    except ValueError:
+        print('Invalid input')
+
+
 
 while True:
     print('\n1.Add new password')
@@ -115,7 +131,6 @@ while True:
         websiteEntry= input('Enter your Website: ')
         usernameEntry=input('Enter your Username: ')
         PasswordEntry=input('Enter your Password: ')
-
         addData(websiteEntry,usernameEntry,PasswordEntry)
 
     elif choice == '2':
@@ -125,15 +140,12 @@ while True:
         print('2.username ')
         feild=input('search by website or username?')
         choiceby = input('Enter your subject: ')
-
         search(feild,choiceby)
-
-
 
     elif choice == '4':
         edit()
     elif choice == '5':
-        ''
+        Delete()
     elif choice == '6':
         ''
     elif choice == '0':
