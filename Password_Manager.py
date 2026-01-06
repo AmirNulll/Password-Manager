@@ -1,6 +1,31 @@
 import json
-from dataclasses import field
+import random
+import string
 from datetime import datetime
+from cryptography.fernet import Fernet
+import os
+
+def generatekey():
+    key = Fernet.generate_key()
+    with open("key.key", "wb") as key_file:
+        key_file.write(key)
+        print("🔑 Key generated and saved as key.key")
+
+def loadkey():
+    # if not os.path.exists("key.key"):
+    #     generatekey()
+    with open("key.key", "rb") as key_file:
+        return key_file.read()
+
+def encryptPassword(password):
+    key = loadkey()
+    f = Fernet(key)
+    return f.encrypt(password.encode()).decode()
+
+def decryptPassword(encrypted):
+    key = loadkey()
+    f = Fernet(key)
+    return f.decrypt(encrypted.encode()).decode()
 
 def loadData():
 
@@ -20,7 +45,7 @@ def addData(websiteEntry,UsernameEntry,PasswordEntry):
     entry = {
         'Website': websiteEntry,
         'Username': UsernameEntry,
-        'Password': PasswordEntry,
+        'Password': encryptPassword(PasswordEntry),
         'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
     }
     data.append(entry)
@@ -33,7 +58,7 @@ def showPasswords():
         print('i dont have data yet')
         return
     for i, entry in enumerate(data, 1):
-        print(f"{i}. {entry['Website']} ({entry['Username']}) \n {entry['Password']}\n {entry['timestamp']}")
+        print(f"{i}. {entry['Website']} ({entry['Username']}) \n {decryptPassword(entry['Password'])}\n {entry['timestamp']}")
 
 def searchUsername(username):
     data = loadData()
@@ -53,7 +78,7 @@ def searchWebsite(website):
         if entry["Website"] == website:
             resultByWebsite.append(entry)
     for i, entry in enumerate(resultByWebsite, 1):
-        print(f"{i}. {entry['Website']} ({entry['Username']}) \n {entry['Password']}\n {entry['timestamp']}")
+        print(f"{i}. {entry['Website']} ({entry['Username']}) \n {decryptPassword(entry['Password'])}\n {entry['timestamp']}")
 
 def search(feild,text):
     # data = loadData()
@@ -94,7 +119,7 @@ def edit():
                 # categoryData=categoryDataLoad()
                 EditPassword = input("Enter the new Password: ")
                 old = changed['Password']
-                changed['Password'] = EditPassword
+                changed['Password'] = encryptPassword(EditPassword)
                 saveData(data)
                 print(f'Password updated: {old} in {EditPassword}')
     except ValueError:
@@ -114,6 +139,34 @@ def Delete():
              print(f"Task deleted: {DeleteEntry['Website']}-{DeleteEntry['Username']}")
     except ValueError:
         print('Invalid input')
+
+def StrongPassword():
+
+    try:
+        length = int(input("Enter password length (recommended 12+): "))
+        if length < 6:
+            print("Password too short! Use at least 6 characters.")
+            return
+        string_punctuation = "!@#$%^&*()-_=+[]{};:,.<>?/\\|"
+
+        characters = string.ascii_letters + string.digits + string_punctuation
+
+        password = ''.join(random.choice(characters) for _ in range(length))
+        print(f"\n🔐 Your strong password: {password}\n")
+        choice=input("do you want use this password? (y/n)")
+        if choice == 'y':
+            websiteEntry = input("Enter the website: ")
+            usernameEntry = input("Enter the username: ")
+            addData(websiteEntry, usernameEntry, password)
+        if choice == 'n':
+            return
+
+
+
+    except ValueError:
+        print("Invalid input!")
+
+
 
 
 
@@ -147,6 +200,6 @@ while True:
     elif choice == '5':
         Delete()
     elif choice == '6':
-        ''
+        StrongPassword()
     elif choice == '0':
         break
